@@ -40,14 +40,14 @@ class RemoveFirstPageExtension extends PLExtension {
       try {
         var filePath = fileURLToPath(fileURL);
       } catch (error) {
-        console.log(error);
+        PLAPI.logService.error(`The paper "${paper.title}" does not contain a local file.`, "", true, this.id);
         continue;
       }
 
       try {
         var pdfData = new Uint8Array(await readFile(filePath)).buffer;
       } catch (error) {
-        console.log(error);
+        PLAPI.logService.error(`Unable to read "${filePath}" from storage.`, "", true, this.id);
         continue;
       }
 
@@ -56,14 +56,14 @@ class RemoveFirstPageExtension extends PLExtension {
         pdfDoc.removePage(0);
         var pdfBytes = await pdfDoc.save();
       } catch (error) {
-        console.log(error);
+        PLAPI.logService.error(`Unable to edit the PDF of "${paper.title}".`, "", true, this.id);
         continue;
       }
 
       try {
         await writeFile(filePath, pdfBytes);
       } catch (error) {
-        console.log(error);
+        PLAPI.logService.error(`Unable to write the edited PDF back to "${filePath}".`, "", true, this.id);
         continue;
       }
 
