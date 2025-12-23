@@ -66,9 +66,10 @@ class RemoveFirstPageExtension extends PLExtension {
         PLAPI.logService.error(`Unable to write the edited PDF back to "${filePath}".`, "", true, this.id);
         continue;
       }
-
-      //TODO: refresh preview.
     }
+
+    await PLAPI.cacheService.updateCache(selectedPapers);
+    await PLAPI.uiStateService.setState({ renderRequired: 0 });
   }
 
   async dispose() {
