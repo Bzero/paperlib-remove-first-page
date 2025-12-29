@@ -2,7 +2,7 @@
   "name": "paperlib-remove-first-page",
   "version": "0.0.0",
   "author": "Bzero",
-  "description": "Remove the first page of a paper in Paperlib.",
+  "description": "A Paperlib extension to remove the first page of a paper with a single click.",
   "main": "dist/main.js",
   "type": "commonjs",
   "manifest_version": "0.1.11",
